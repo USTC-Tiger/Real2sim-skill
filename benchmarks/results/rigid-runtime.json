@@ -1,0 +1,82 @@
+{
+  "mug": {
+    "loader": "USDObject",
+    "joint_count": 0,
+    "collision_count": 105,
+    "camera": {
+      "yaw": 0,
+      "pitch": 20,
+      "roll": 0
+    },
+    "rest_shape_render": true,
+    "crop_pixels": [
+      248,
+      234,
+      946,
+      766
+    ],
+    "finite_settle": true,
+    "settled_min_z_m": 2.0550765533755566e-09,
+    "physics_checks_passed": true,
+    "robot_task_validated": false,
+    "estimated_properties": true,
+    "elapsed_runtime_render_s": 1.1993640270084143,
+    "shared_engine_startup_s": 10.809306405019015
+  },
+  "drawers": {
+    "loader": "USDObject",
+    "joint_count": 6,
+    "collision_count": 187,
+    "camera": {
+      "yaw": 28,
+      "pitch": 7,
+      "roll": 0
+    },
+    "rest_shape_render": true,
+    "crop_pixels": [
+      226,
+      218,
+      980,
+      818
+    ],
+    "finite_settle": true,
+    "settled_min_z_m": 0.004999995231628418,
+    "joint_translation_checks": {
+      "j_drawer_0": [
+        1.6801655178255714e-08,
+        -0.07998069375753403,
+        7.450580596923828e-09
+      ],
+      "j_drawer_1": [
+        1.4901161193847656e-08,
+        -0.07999999821186066,
+        0.0
+      ],
+      "j_drawer_2": [
+        1.4901161193847656e-08,
+        -0.07999999821186066,
+        0.0
+      ],
+      "j_drawer_3": [
+        1.4901161193847656e-08,
+        -0.08000000566244125,
+        0.0
+      ],
+      "j_drawer_4": [
+        1.3806856102860365e-08,
+        -0.08000000566244125,
+        0.0
+      ],
+      "j_drawer_5": [
+        1.4901161193847656e-08,
+        -0.08000000566244125,
+        0.0
+      ]
+    },
+    "physics_checks_passed": true,
+    "robot_task_validated": false,
+    "estimated_properties": true,
+    "elapsed_runtime_render_s": 1.2174968339968473,
+    "shared_engine_startup_s": 10.809306405019015
+  }
+}

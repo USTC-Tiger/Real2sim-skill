@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+benchmarks/work/
+benchmarks/inputs/
+benchmarks/results/*.log
+benchmarks/results/*photo-mask.png
+benchmarks/results/overview.png.json
+benchmarks/results/overview*.png
+benchmarks/results/overview*.png.json
+benchmarks/results/comparison.json
+*.zip

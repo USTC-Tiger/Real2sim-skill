@@ -1,0 +1,525 @@
+{
+  "mug": {
+    "passed": true,
+    "source_name": "visual.glb",
+    "source_sha256": "ba304c1cf9501758b9f3be28a76ccb8cf9f4341321beeede28d0c33695f01c48",
+    "assumed_length_unit": "m",
+    "assumed_up_axis": "Y",
+    "scene_graph_transforms_applied": true,
+    "bounds_xyz_m": [
+      [
+        -0.0430000014603138,
+        -2.0512834396680628e-18,
+        -0.04300000146031379
+      ],
+      [
+        0.07699999958276749,
+        0.07000000029802322,
+        0.043000001460313804
+      ]
+    ],
+    "extents_xyz_m": [
+      0.12000000104308128,
+      0.07000000029802322,
+      0.0860000029206276
+    ],
+    "dimensions_wdh_m": [
+      0.12000000104308128,
+      0.0860000029206276,
+      0.07000000029802322
+    ],
+    "pieces": [
+      {
+        "node": "cup_shell",
+        "vertices": 770,
+        "triangles": 1536,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 7.425139951716e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "handle",
+        "vertices": 410,
+        "triangles": 816,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 4.629404401769116e-06,
+        "degenerate_triangles": 0
+      }
+    ],
+    "expected_dimensions_wdh_m": [
+      0.12,
+      0.086,
+      0.07
+    ],
+    "dimension_tolerance_m": 1e-06,
+    "volume_required_per_piece": true,
+    "errors": [],
+    "collision_or_simulation_validated": false
+  },
+  "drawers": {
+    "passed": true,
+    "source_name": "visual.glb",
+    "source_sha256": "59282f18d42c01f7b927f0293b4c59a234c2b8a4cc5a3fc7668593c643c153cb",
+    "assumed_length_unit": "m",
+    "assumed_up_axis": "Y",
+    "scene_graph_transforms_applied": true,
+    "bounds_xyz_m": [
+      [
+        -0.20999999344348907,
+        -5.510910815147002e-18,
+        -0.09000000357627869
+      ],
+      [
+        0.20999999344348907,
+        0.3199999928474426,
+        0.0900000035762787
+      ]
+    ],
+    "extents_xyz_m": [
+      0.41999998688697815,
+      0.3199999928474426,
+      0.18000000715255737
+    ],
+    "dimensions_wdh_m": [
+      0.41999998688697815,
+      0.18000000715255737,
+      0.3199999928474426
+    ],
+    "pieces": [
+      {
+        "node": "back",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 0.0008064005896567965,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "bottom0",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 0.00020039997741281892,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "bottom1",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 9.819595838290681e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "bottom2",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 9.81959583829068e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "bottom3",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 6.412781569086258e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "bottom4",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 6.412781569086258e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "bottom5",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 6.412781569086258e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "floor",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 0.00045360000780522773,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "front0",
+        "vertices": 108,
+        "triangles": 212,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 0.00015123566353829896,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "front1",
+        "vertices": 108,
+        "triangles": 212,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 7.480365033909106e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "front2",
+        "vertices": 108,
+        "triangles": 212,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 7.480365033909107e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "front3",
+        "vertices": 108,
+        "triangles": 212,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 4.932630398973283e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "front4",
+        "vertices": 108,
+        "triangles": 212,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 4.932630401977925e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "front5",
+        "vertices": 108,
+        "triangles": 212,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 4.9326303989732815e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "rear0",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 0.00010519995173911259,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "rear1",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 5.154797357978674e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "rear2",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 5.1547973579786735e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "rear3",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 3.3663989587741964e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "rear4",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 3.3663989587741964e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "rear5",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 3.3663989587741964e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "roof",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 0.0004535986700534701,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "shelf1",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 0.0004406403550815652,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "shelf2",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 0.00044063980791091465,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "side-1",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 0.00034559984807968025,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "side1",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 0.0003455998480796756,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "wall0-1",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 4.392087094845105e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "wall01",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 4.392087094845105e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "wall1-1",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 4.392086861549517e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "wall11",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 4.3920998146781e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "wall2-1",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 4.392099814678099e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "wall21",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 4.39208686154943e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "wall3-1",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 4.3920876080954845e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "wall31",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 4.3920985159951256e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "wall4-1",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 4.3920985159951114e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "wall41",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 4.3920985159951114e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "wall5-1",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 4.3920985159951256e-05,
+        "degenerate_triangles": 0
+      },
+      {
+        "node": "wall51",
+        "vertices": 8,
+        "triangles": 12,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 4.3920876080954845e-05,
+        "degenerate_triangles": 0
+      }
+    ],
+    "expected_dimensions_wdh_m": [
+      0.42,
+      0.18,
+      0.32
+    ],
+    "dimension_tolerance_m": 1e-06,
+    "volume_required_per_piece": true,
+    "errors": [],
+    "collision_or_simulation_validated": false
+  },
+  "soft": {
+    "passed": true,
+    "source_name": "visual.glb",
+    "source_sha256": "53f0f63d6c01874a28f711c84a6f746084e0a35715d3e05f7323ad709b9d497c",
+    "assumed_length_unit": "m",
+    "assumed_up_axis": "Y",
+    "scene_graph_transforms_applied": true,
+    "bounds_xyz_m": [
+      [
+        -0.02250000089406967,
+        0.0,
+        -0.022500000894069668
+      ],
+      [
+        0.02250000089406967,
+        0.06499999761581421,
+        0.022500000894069675
+      ]
+    ],
+    "extents_xyz_m": [
+      0.04500000178813934,
+      0.06499999761581421,
+      0.04500000178813934
+    ],
+    "dimensions_wdh_m": [
+      0.04500000178813934,
+      0.04500000178813934,
+      0.06499999761581421
+    ],
+    "pieces": [
+      {
+        "node": "surface",
+        "vertices": 6050,
+        "triangles": 12096,
+        "watertight": true,
+        "winding_consistent": true,
+        "is_volume": true,
+        "signed_volume_m3": 5.665311251436453e-05,
+        "degenerate_triangles": 0
+      }
+    ],
+    "expected_dimensions_wdh_m": [
+      0.045,
+      0.045,
+      0.065
+    ],
+    "dimension_tolerance_m": 1e-06,
+    "volume_required_per_piece": true,
+    "errors": [],
+    "collision_or_simulation_validated": false
+  }
+}

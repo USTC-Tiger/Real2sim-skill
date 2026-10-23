@@ -1,0 +1,4 @@
+interface:
+  display_name: "Real2sim-skill"
+  short_description: "从照片重建外观、碰撞和物理模型，验证并交付可迁移的仿真资产包"
+  default_prompt: "使用 $real2sim-skill 将提供的照片制作成目标仿真环境可加载、可验证、可复现的资产。"
