@@ -11,11 +11,11 @@ description: 当用户要把真实房间、资产或任务区从实拍重建进 
 |---|---|---|
 | 重建想法、实拍照片、零散尺寸 | 采集清单、干净多视角 RGB、尺寸图、重建素材包 | [素材整理](skills/real2sim-materials/SKILL.md) |
 | 已整理的素材包或等价的照片与尺寸 | 能独立引用的 USD、真实渲染、物理验收结果 | [Isaac Sim 资产重建](skills/real2sim-isaac-assets/SKILL.md) |
-| 少量原始实拍，希望直接得到仿真资产 | 从采集到入库的完整交付 | 按上面顺序运行两个子 Skill；把第一步的实际输出路径交给第二步 |
+| 少量原始实拍，希望直接得到仿真资产 | 从采集到仿真验收的完整交付 | 按上面顺序运行两个子 Skill；把第一步的实际输出路径交给第二步 |
 
 ## 按环节调用开源工具
 
-素材分离、贴图校正和尺寸图按[图像处理流程](skills/real2sim-materials/references/images.md)调用。USD 建模、Isaac Sim 验收及飞书登记按[资产工具链](skills/real2sim-isaac-assets/references/toolchain.md)按需读取上游 Skill。继续使用项目现有的工具和版本。
+素材分离、贴图校正和尺寸图按[图像处理流程](skills/real2sim-materials/references/images.md)调用。USD 建模和 Isaac Sim 验收按[资产工具链](skills/real2sim-isaac-assets/references/toolchain.md)按需读取上游 Skill。继续使用项目现有的工具和版本。
 
 ## 先确认关键尺寸
 
@@ -37,4 +37,4 @@ description: 当用户要把真实房间、资产或任务区从实拍重建进 
 
 已提供的实测值、保留物、朝向和初始状态在两步之间直接传递。区分用户给定的数值、在照片中观察到的关系与建模估计。用户明确忽略的量，例如箱间距，不再追问或添加精确约束。
 
-将用户选定的场景入口或独立资产放入项目约定目录。最终给出文件入口、真实运行或渲染的验证证据，以及会影响使用的近似项。
+交付用户选定的场景入口或独立资产包，附可引用的文件入口、真实运行或渲染的验证证据，以及会影响使用的近似项。

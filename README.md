@@ -6,7 +6,7 @@
 |---|---|---|
 | 想重建一个场景，还没拍照片 | “我要重建实验室的操作台，告诉我站在哪里拍、从哪条边量。” | 按现场对象给出的拍摄与测量清单 |
 | 已有实拍和零散尺寸 | “用 `$real2sim-materials` 把这些照片整理成重建素材包。” | 带文件目录的 ZIP、原图、无标注干净 RGB、资产特写、尺寸图和尺寸表 |
-| 已有素材包 | “用 `$real2sim-isaac-assets` 重建这两个箱子，在 Isaac Sim 验证后放入项目资产库。” | 各资产的 USD、相对路径贴图、仿真渲染、尺寸及物理检查结果 |
+| 已有素材包 | “用 `$real2sim-isaac-assets` 重建这两个箱子，并在 Isaac Sim 中验证。” | 各资产的 USD、相对路径贴图、仿真渲染、尺寸及物理检查结果 |
 | 要走完全程 | “用 `$real2sim-skill` 从这张照片重建两个箱子，保持原始布置，间距不作约束。” | 顺序执行以上两步，交付素材包和经过验证的资产 |
 
 ## 安装和使用
@@ -15,7 +15,7 @@
 
 - [工作流总入口](SKILL.md) 根据现有输入选择起点，把整理后的目录直接交给重建阶段。
 - [素材整理](skills/real2sim-materials/SKILL.md) 包含现场采集约定、图像清理与尺寸标注指引，以及打包工具。图像处理脚本依赖 Python 和 Pillow。
-- [Isaac Sim 资产重建](skills/real2sim-isaac-assets/SKILL.md) 包含几何、材质、碰撞和入库验收步骤。结构检查需要 OpenUSD 的 `pxr`，动力学和渲染验收需要能运行目标版本 Isaac Sim 的环境。
+- [Isaac Sim 资产重建](skills/real2sim-isaac-assets/SKILL.md) 包含几何、材质、碰撞和仿真验收步骤。结构检查需要 OpenUSD 的 `pxr`，动力学和渲染验收需要能运行目标版本 Isaac Sim 的环境。
 
 ## 画面里有多个物品时
 
@@ -68,10 +68,10 @@
 
 重建整间实验室时，按需补充 `大环境_房间名/`，把房间多视角和现场平面图放在一起。`场景资产/` 按独立物体归档，`任务区域/` 保存指定任务发生时的实际布置，例如已摆好设备的工位桌面。每个新增视角都要能追溯到对应实拍。
 
-本例入库目录如下。引用任意一个 `.usd` 即可单独加载对应物体，复制资产时一并携带 `textures/`。
+本例交付目录如下。引用任意一个 `.usd` 即可单独加载对应物体，复制资产时一并携带 `textures/`。
 
 ```text
-scenes/additions/floor_cases/
+floor_cases/
 ├── FlightCase.usd
 ├── FlightCase.usda
 ├── OpenCarton.usd
