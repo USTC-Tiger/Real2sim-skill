@@ -1,0 +1,4 @@
+interface:
+  display_name: "Real2Sim 重建素材整理"
+  short_description: "按重建目标索取原图与尺寸，清理多视角照片、标注尺寸并打包交付。"
+  default_prompt: "用 $real2sim-materials 帮我整理这个场景的仿真重建素材，先看已有照片和尺寸，告诉我还缺什么。"

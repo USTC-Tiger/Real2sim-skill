@@ -1,5 +1,0 @@
-# Optional helpers only. Install in a separate geometry environment.
-# Freeze the versions actually used for each reconstruction project.
-numpy>=1.26,<3
-trimesh>=4.5,<6
-Pillow>=10.1,<13

@@ -1,21 +1,86 @@
-# Real2sim-skill
+# Real2Sim · 从实拍到 Isaac Sim 资产
 
-从实物照片制作可编辑、可验证的机器人仿真资产的通用 Skill。支持刚体、关节体和弹性体的流程路由，提供尺寸与来源契约、外观校准、形状碰撞、后端适配和分级验收。
+给 Agent 一张现场照片和几项尺寸，它可以先交付带来源的重建素材包，再用素材包制作能独立加载、渲染和做物理测试的 USD。本仓库包含一个总 Skill 和两个可独立使用的子 Skill。
 
-- **使用入口：[SKILL.md](SKILL.md)**；宿主调用名为 `$real2sim-skill`。
-- [完整工作流](references/workflow.md)、[物理验收](references/physics-and-validation.md)、[后端适配](references/adapters.md)。
-- [开发、安装和扩展](references/development.md)。
-- [公开网络图片试验](benchmarks/README.md)：实例仅用于回归测试，不作为 Skill 的尺寸、造型或后端默认值。
+| 从哪里开始 | 给 Agent 的一句话 | 交付物 |
+|---|---|---|
+| 想重建一个场景，还没拍照片 | “我要重建实验室的操作台，告诉我站在哪里拍、从哪条边量。” | 按现场对象给出的拍摄与测量清单 |
+| 已有实拍和零散尺寸 | “用 `$real2sim-materials` 把这些照片整理成重建素材包。” | 带文件目录的 ZIP、原图、无标注干净 RGB、资产特写、尺寸图和尺寸表 |
+| 已有素材包 | “用 `$real2sim-isaac-assets` 重建这两个箱子，在 Isaac Sim 验证后放入项目资产库。” | 各资产的 USD、相对路径贴图、仿真渲染、尺寸及物理检查结果 |
+| 要走完全程 | “用 `$real2sim-skill` 从这张照片重建两个箱子，保持原始布置，间距不作约束。” | 顺序执行以上两步，交付素材包和经过验证的资产 |
 
-把本目录作为 Skill 安装到宿主的 skills 路径；需要小写目录名的宿主可将目录命名为 `real2sim-skill`。自动选择保持开启，也可显式调用。安装时保留 scripts、assets、references 和 agents 的相对关系。
+## 安装和使用
 
-辅助脚本：创建新工程、只读环境探测、网格检查、真实渲染对比、验收记录与哈希检查、带清单打包。它们不包含能从任意照片自动生成精确三维物体的预训练模型；具体几何由执行型大模型按参考图生成、运行和校正。
+下载并解压仓库，或从具有仓库读取权限的账号克隆。把含顶层 `SKILL.md` 的整个文件夹命名为 `real2sim-skill`，放进 Codex 的 `~/.codex/skills/`，保留其 `skills/` 子目录。打开新会话即可按总入口使用。只需要一个阶段时，也可以将下列对应的子目录直接复制到 `~/.codex/skills/`，保留子目录名。
 
-软件依赖根据目标后端配置，核心文件操作使用 Python 3.10+ 标准库；几何/图片助手的可选依赖见 `scripts/requirements-geometry.txt`。通用流程不绑定某台主机、数据集、机器人或私有资产。
+- [工作流总入口](SKILL.md) 根据现有输入选择起点，把整理后的目录直接交给重建阶段。
+- [素材整理](skills/real2sim-materials/SKILL.md) 包含现场采集约定、图像清理与尺寸标注指引，以及打包工具。图像处理脚本依赖 Python 和 Pillow。
+- [Isaac Sim 资产重建](skills/real2sim-isaac-assets/SKILL.md) 包含几何、材质、碰撞和入库验收步骤。结构检查需要 OpenUSD 的 `pxr`，动力学和渲染验收需要能运行目标版本 Isaac Sim 的环境。
 
-```bash
-python tests/test_helpers.py
-python scripts/init_project.py --asset-id example-item --kind rigid --output /absolute/new-project --reference /absolute/photo.jpg
+## 画面里有多个物品时
+
+如果只发一张有纸盒和设备箱的照片并说“帮我重建”，Agent 会先问：
+
+> 我看到左前方的纸盒和右后方的设备箱。你想按原布局整体重建成一个场景，还是分开重建成两个可以独立使用的资产？
+
+选整体，交付保留相对摆位的场景入口。选分开，每个物品有自己的视图、尺寸与 USD。若两者都需要，场景可以直接引用这两个独立资产。选择随素材包交给下一阶段；已经明确要做两个资产时直接开工。
+
+## 双箱实例
+
+输入只有一个实拍机位。用户给出的黑色设备箱箱身长、宽、高为 **78 × 47 × 36 cm**，纸盒为 **24 × 24 × 29 cm**。按原图保留纸盒在左前方、设备箱在右后方的摆向。纸盒尺寸按箱身处理，外翻盖片另建；箱间距没有数值约束。
+
+| 现场输入 | 素材整理输出 · 无标注 RGB |
+|---|---|
+| ![现场原图，两个箱子后方还有办公室家具](examples/two-boxes/input.jpg) | ![同机位干净 RGB，保留两个箱子和接地关系](examples/two-boxes/clean.jpg) |
+
+清理图中远端办公背景经过补全。下面两张白底资产图都提取自这一个机位。它们帮助核对纸盒折边、可见内装物和黑箱五金；背面和底面仍需补拍才能得到实物依据。
+
+![纸盒和设备箱的可见面特写](examples/two-boxes/asset-views.jpg)
+
+尺寸线绘制在单独副本上，原尺寸和测量基准保存在 [示例尺寸表](examples/two-boxes/dimensions.csv)。
+
+![黑箱与纸盒的长宽高示意](examples/two-boxes/dimensions.jpg)
+
+**Isaac Sim 4.5 实际渲染**。两个 USD 由测试场景分别引用，保留箱盖闭合、脚轮侧挂以及纸盒开口和盖片外翻的状态。
+
+![Isaac Sim 中的纸盒与黑色设备箱](examples/two-boxes/isaac-sim.jpg)
+
+在重力下运行 5 秒后，叠放纸盒的底面稳定在距地面约 0.360 m 的黑箱顶面。另一个半径 1.4 cm 的小球从开口落入独立纸盒，球心最终高出地面 1.8 cm。脚轮、翻盖和可见内装物固定在各自箱体上；质量是建模初值，背面和底面外观按可见结构近似。
+
+## 示例输出目录
+
+素材包按已交付的照片和资料生成文件树。这次是地面双箱布置，实际压缩包展开如下。
+
+```text
+纸箱与设备箱_现场采集/
+├── 现场原图/
+│   └── 01_双箱斜向全景.jpg
+├── 场景资产/
+│   ├── 纸箱/纸箱_当前可见面.png
+│   └── 设备箱/设备箱_当前可见面.png
+├── 任务区域/
+│   ├── 干净RGB/01_双箱原位.png
+│   └── 布局与尺寸/双箱_尺寸标注.png
+├── 尺寸记录.csv
+├── 给建模AI的说明.md
+└── 文件目录.txt
 ```
 
-“外观相似”“可运行物理”和“机器人任务成功”分别验收。少量照片无法唯一确定隐藏几何、尺度与物性；估计项与未通过检查必须保留。
+重建整间实验室时，按需补充 `大环境_房间名/`，把房间多视角和现场平面图放在一起。`场景资产/` 按独立物体归档，`任务区域/` 保存指定任务发生时的实际布置，例如已摆好设备的工位桌面。每个新增视角都要能追溯到对应实拍。
+
+本例入库目录如下。引用任意一个 `.usd` 即可单独加载对应物体，复制资产时一并携带 `textures/`。
+
+```text
+scenes/additions/floor_cases/
+├── FlightCase.usd
+├── FlightCase.usda
+├── OpenCarton.usd
+├── OpenCarton.usda
+└── textures/
+    ├── case_lid.jpg
+    ├── flap_left.jpg
+    ├── flap_right.jpg
+    ├── kraft_inside.jpg
+    ├── wall_left.jpg
+    └── wall_right.jpg
+```

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Real2Sim · Isaac Sim 资产重建"
+  short_description: "按用户选择制作整体场景或独立 USD 资产，在 Isaac Sim 验证外观和物理"
+  default_prompt: "用 $real2sim-isaac-assets 根据这个重建素材包制作 Isaac Sim 资产并放入项目资产库。"
