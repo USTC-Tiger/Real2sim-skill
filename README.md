@@ -41,7 +41,7 @@
 
 ![黑箱与纸盒的长宽高示意](examples/two-boxes/dimensions.jpg)
 
-**Isaac Sim 4.5 实际渲染**。纸盒补拍了五张近照，箱身按包装标称 **27 × 23.3 × 29.3 cm** 重建，翻盖长度和张角按实拍估计。四片翻盖默认打开，可分别绕箱口边缘转动。设备箱箱盖闭合，脚轮侧挂。
+**Isaac Sim 4.5 实际渲染**。纸盒补拍了五张近照，箱身按包装标称 **27 × 23.3 × 29.3 cm** 重建，翻盖长度和张角按实拍估计。四片翻盖默认打开，可分别绕箱口边缘转动。设备箱箱盖闭合，脚轮侧挂。箱盖根据多视图恢复为黑色细纹面板，高光由场景照明产生。
 
 ![Isaac Sim 中重建的开口纸盒，四片翻盖打开，旁边是黑色设备箱](examples/two-boxes/isaac-sim.jpg)
 
@@ -78,7 +78,10 @@ floor_cases/
 ├── OpenCarton.usda
 ├── OpenCarton.meta.json
 └── textures/
-    ├── case_lid.jpg
+    ├── flight_case/
+    │   ├── lid_base_color.png
+    │   ├── lid_normal.png
+    │   └── lid_roughness.png
     └── open_carton_v2/
         ├── bottom.jpg
         ├── flap.jpg
