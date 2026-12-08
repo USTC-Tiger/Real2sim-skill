@@ -27,7 +27,7 @@
 
 ## 双箱实例
 
-输入只有一个实拍机位。用户给出的黑色设备箱箱身长、宽、高为 **78 × 47 × 36 cm**，纸盒为 **24 × 24 × 29 cm**。按原图保留纸盒在左前方、设备箱在右后方的摆向。纸盒尺寸按箱身处理，外翻盖片另建；箱间距没有数值约束。
+首轮素材来自一个斜向实拍机位。用户给出的设备箱箱身长、宽、高为 **78 × 47 × 36 cm**，纸盒初测为 **24 × 24 × 29 cm**。按原图将纸盒摆在左前方、设备箱摆在右后方，箱间距按照片估计。
 
 | 现场输入 | 素材整理输出 · 无标注 RGB |
 |---|---|
@@ -37,15 +37,15 @@
 
 ![纸盒和设备箱的可见面特写](examples/two-boxes/asset-views.jpg)
 
-尺寸线绘制在单独副本上，原尺寸和测量基准保存在 [示例尺寸表](examples/two-boxes/dimensions.csv)。
+尺寸线绘制在单独副本上，首轮采集的尺寸和测量基准保存在 [示例尺寸表](examples/two-boxes/dimensions.csv)。
 
 ![黑箱与纸盒的长宽高示意](examples/two-boxes/dimensions.jpg)
 
-**Isaac Sim 4.5 实际渲染**。两个 USD 由测试场景分别引用，保留箱盖闭合、脚轮侧挂以及纸盒开口和盖片外翻的状态。
+**Isaac Sim 4.5 实际渲染**。纸盒补拍了五张近照，箱身按包装标称 **27 × 23.3 × 29.3 cm** 重建，翻盖长度和张角按实拍估计。四片翻盖默认打开，可分别绕箱口边缘转动。设备箱箱盖闭合，脚轮侧挂。
 
-![Isaac Sim 中的纸盒与黑色设备箱](examples/two-boxes/isaac-sim.jpg)
+![Isaac Sim 中重建的开口纸盒，四片翻盖打开，旁边是黑色设备箱](examples/two-boxes/isaac-sim.jpg)
 
-在重力下运行 5 秒后，叠放纸盒的底面稳定在距地面约 0.360 m 的黑箱顶面。另一个半径 1.4 cm 的小球从开口落入独立纸盒，球心最终高出地面 1.8 cm。脚轮、翻盖和可见内装物固定在各自箱体上；质量是建模初值，背面和底面外观按可见结构近似。
+纸盒用独立的底板和箱壁碰撞体保留空腔。仿真中逐一驱动了四片翻盖，并验证探针可从开口落到箱底。
 
 ## 示例输出目录
 
@@ -76,11 +76,15 @@ floor_cases/
 ├── FlightCase.usda
 ├── OpenCarton.usd
 ├── OpenCarton.usda
+├── OpenCarton.meta.json
 └── textures/
     ├── case_lid.jpg
-    ├── flap_left.jpg
-    ├── flap_right.jpg
-    ├── kraft_inside.jpg
-    ├── wall_left.jpg
-    └── wall_right.jpg
+    └── open_carton_v2/
+        ├── bottom.jpg
+        ├── flap.jpg
+        ├── liner.jpg
+        ├── print_back.jpg
+        ├── print_front.jpg
+        ├── print_left.jpg
+        └── print_right.jpg
 ```
